@@ -1,10 +1,10 @@
-# Part 0
+# part 0
 
-Exercises 0.1–0.3 are reading exercises and are not submitted separately.
+0.1-0.3 were just reading stuff so nothing to submit for those here.
 
-## 0.4: New note diagram
+## 0.4 new note diagram
 
-The following diagram shows what happens when the user creates a new note on the traditional notes page at `https://studies.cs.helsinki.fi/exampleapp/notes`.
+so when u write a note on the normal notes page and hit save this is what happens:
 
 ```mermaid
 sequenceDiagram
@@ -13,66 +13,66 @@ sequenceDiagram
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/notes
     activate server
-    server-->>browser: HTML document
+    server-->>browser: HTML page
     deactivate server
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
     activate server
-    server-->>browser: the CSS file
+    server-->>browser: css file
     deactivate server
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.js
     activate server
-    server-->>browser: the JavaScript file
+    server-->>browser: js file
     deactivate server
 
-    Note right of browser: The browser executes main.js and fetches the JSON data
+    Note right of browser: browser runs main.js and asks the server for the notes json
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
     activate server
-    server-->>browser: [{ "content": "HTML is easy", "date": "2023-1-1" }, ...]
+    server-->>browser: json array of notes
     deactivate server
 
-    Note right of browser: The browser renders the notes
+    Note right of browser: browser draws the notes on the page
 
-    Note over browser: User writes a new note in the text field and clicks Save
+    Note over browser: user types a new note and clicks save
 
     browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note
     activate server
-    Note right of server: The server saves the new note from the form data
-    server-->>browser: HTTP 302 redirect to /exampleapp/notes
+    Note right of server: server saves the new note from the form data
+    server-->>browser: 302 redirect to /exampleapp/notes
     deactivate server
 
-    Note right of browser: The browser follows the redirect and reloads the notes page
+    Note right of browser: browser follows the redirect so the whole notes page reloads
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/notes
     activate server
-    server-->>browser: HTML document
+    server-->>browser: HTML page again
     deactivate server
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
     activate server
-    server-->>browser: the CSS file
+    server-->>browser: css file again
     deactivate server
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.js
     activate server
-    server-->>browser: the JavaScript file
+    server-->>browser: js file again
     deactivate server
 
-    Note right of browser: The browser executes main.js and fetches the updated JSON data
+    Note right of browser: browser runs main.js again and fetches the notes json again
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
     activate server
-    server-->>browser: updated JSON array including the new note
+    server-->>browser: updated json array with the new note
     deactivate server
 
-    Note right of browser: The browser renders the notes, including the new note
+    Note right of browser: browser renders the notes again, now with the new note included
 ```
 
-## 0.5: Single page app diagram
+## 0.5 single page app diagram
 
-The following diagram shows what happens when the user opens the single-page app version of the notes app at `https://studies.cs.helsinki.fi/exampleapp/spa`.
+and this is just opening the spa version of the notes app:
 
 ```mermaid
 sequenceDiagram
@@ -81,48 +81,48 @@ sequenceDiagram
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa
     activate server
-    server-->>browser: HTML document
+    server-->>browser: HTML page
     deactivate server
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
     activate server
-    server-->>browser: the CSS file
+    server-->>browser: css file
     deactivate server
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/spa.js
     activate server
-    server-->>browser: the JavaScript file
+    server-->>browser: js file
     deactivate server
 
-    Note right of browser: The browser executes spa.js, which fetches the JSON data
+    Note right of browser: browser runs spa.js and that fetches the notes json
 
     browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
     activate server
-    server-->>browser: [{ "content": "HTML is easy", "date": "2023-1-1" }, ...]
+    server-->>browser: json array of notes
     deactivate server
 
-    Note right of browser: The browser executes the callback function that renders the notes using the DOM API
+    Note right of browser: browser renders the notes with the dom api, no full page reload
 ```
 
-## 0.6: New note in single page app diagram
+## 0.6 new note in single page app diagram
 
-The following diagram shows what happens when the user creates a new note in the single-page app version.
+now making a new note in the spa:
 
 ```mermaid
 sequenceDiagram
     participant browser
     participant server
 
-    Note over browser: User writes a new note in the text field and clicks Save
+    Note over browser: user types a new note and clicks save
 
-    Note right of browser: The event handler in spa.js creates a note object, adds it to the notes list, and redraws the notes
+    Note right of browser: spa.js handler creates the note object, pushes it to the notes list and redraws the list
 
     browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
     activate server
-    Note right of browser: Content-Type is application/json and the body contains the new note as JSON
-    Note right of server: The server saves the new note to its data
-    server-->>browser: HTTP 201 Created {"message":"note created"}
+    Note right of browser: request has Content-Type application/json and the new note is in the body as json
+    Note right of server: server saves the new note
+    server-->>browser: 201 created, message note created
     deactivate server
 
-    Note right of browser: The browser stays on the same page and does not reload or fetch the notes again
+    Note right of browser: browser stays on the same page, no redirect, no reload and no new data.json fetch
 ```
